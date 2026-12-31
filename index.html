@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="description" content="Cep Diyet Rehberim: günlük plan, su sayacı, tarifler, alışveriş listesi ve tansiyon dostu kurallar." />
+  <title>Cep Diyet Rehberim — 115 kg • Tansiyon Dostu</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-0 m-0">
+  <div class="max-w-xl mx-auto px-3 py-4 space-y-4">
+
+    <!-- Üst özet kartı -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <h1 class="text-lg font-bold tracking-tight">Cep Diyet Rehberim</h1>
+          <p class="text-xs text-[var(--muted-foreground)]">115 kg • 09:00–20:00 İş • Yulafsız • Düşük Tuz</p>
+        </div>
+        <span class="shrink-0 text-xs font-semibold px-2.5 py-1 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] whitespace-nowrap">Tansiyon Dostu</span>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2 text-xs">
+        <div class="rounded-xl border border-[var(--border)] p-2.5">
+          <div class="text-[var(--muted-foreground)]">Kalori &amp; Protein</div>
+          <div class="font-bold text-sm mt-0.5">2.100–2.300 kcal</div>
+          <div class="text-[var(--muted-foreground)]">155–170 g protein</div>
+        </div>
+        <div class="rounded-xl border border-[var(--border)] p-2.5">
+          <div class="text-[var(--muted-foreground)]">Su &amp; Adım Hedefi</div>
+          <div class="font-bold text-sm mt-0.5">En az 3.5 L su</div>
+          <div class="text-[var(--muted-foreground)]">5.500–9.000 adım</div>
+        </div>
+      </div>
+
+      <div class="text-xs rounded-xl border border-[var(--border)] p-2.5 text-[var(--muted-foreground)]">
+        <strong class="text-[var(--foreground)]">Kırmızı Çizgi:</strong> Yulaf YOK • Hindi füme/şarküteri YOK • Form çayı &amp; meyan kökü YOK • Yemekler tuzsuz/az tuzlu.
+      </div>
+    </header>
+
+    <!-- Sekmeler -->
+    <nav class="no-scrollbar flex gap-1.5 overflow-x-auto pb-1 text-xs font-semibold" id="tabs" role="tablist" aria-label="Bölümler">
+      <button type="button" role="tab" data-tab="bugun" class="tab-btn shrink-0 px-3 py-2 rounded-xl border border-[var(--border)] whitespace-nowrap">✅ Bugün</button>
+      <button type="button" role="tab" data-tab="su" class="tab-btn shrink-0 px-3 py-2 rounded-xl border border-[var(--border)] whitespace-nowrap">💧 Su &amp; İçecek</button>
+      <button type="button" role="tab" data-tab="tarif" class="tab-btn shrink-0 px-3 py-2 rounded-xl border border-[var(--border)] whitespace-nowrap">🍳 Tarifler</button>
+      <button type="button" role="tab" data-tab="market" class="tab-btn shrink-0 px-3 py-2 rounded-xl border border-[var(--border)] whitespace-nowrap">🛒 Alışveriş</button>
+      <button type="button" role="tab" data-tab="tansiyon" class="tab-btn shrink-0 px-3 py-2 rounded-xl border border-[var(--border)] whitespace-nowrap">🩺 Tansiyon</button>
+    </nav>
+
+    <!-- SEKME 1: BUGÜN -->
+    <section id="tab-bugun" class="tab-panel space-y-3" role="tabpanel">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="font-bold text-base">Bugün Ne Yapacağım?</h2>
+          <button type="button" id="reset-today" class="text-xs text-[var(--link)] underline">Günü Sıfırla</button>
+        </div>
+
+        <div class="flex gap-2 text-xs">
+          <button type="button" data-scenario="1" id="sc-btn-1" class="flex-1 py-2 px-2 rounded-xl border font-semibold">Akşam İşte (18:00)</button>
+          <button type="button" data-scenario="2" id="sc-btn-2" class="flex-1 py-2 px-2 rounded-xl border font-semibold">Akşam Evde (20:15)</button>
+        </div>
+
+        <div id="daily-steps" class="space-y-2 text-sm"></div>
+      </div>
+    </section>
+
+    <!-- SEKME 2: SU & İÇECEK -->
+    <section id="tab-su" class="tab-panel hidden space-y-3" role="tabpanel">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between gap-3">
+          <div>
+            <h2 class="font-bold text-base">Günlük Su Sayacı</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Min: 3.500 ml • İdeal: 3.800–4.000 ml (Yürüyüş günü +400 ml)</p>
+          </div>
+          <div id="water-total" class="shrink-0 text-lg font-bold tabular-nums">0 ml</div>
+        </div>
+
+        <div class="w-full h-3 rounded-full bg-[var(--secondary)] overflow-hidden" role="progressbar" aria-label="Su hedefi" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div id="water-bar" class="h-full bg-[var(--primary)] transition-all"></div>
+        </div>
+        <div id="water-status" class="text-xs text-[var(--muted-foreground)]" aria-live="polite"></div>
+
+        <div class="grid grid-cols-4 gap-2 text-xs font-semibold">
+          <button type="button" data-water="250" class="py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)]">+250 ml</button>
+          <button type="button" data-water="500" class="py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)]">+500 ml</button>
+          <button type="button" data-water="-250" class="py-2.5 rounded-xl border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]">-250 ml</button>
+          <button type="button" data-water="reset" class="py-2.5 rounded-xl border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]">Sıfırla</button>
+        </div>
+      </div>
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+        <h3 class="font-bold text-sm">İçecek Kuralları (Tansiyon &amp; Kalori)</h3>
+        <div class="space-y-2 text-xs">
+          <div class="p-3 rounded-xl border border-[var(--border)] space-y-1">
+            <div class="font-bold">🥇 Maden Suyu (Ballı = ~32 kcal)</div>
+            <p class="text-[var(--muted-foreground)]">• <strong>En Güvenli:</strong> Damla Minera (~40 mg/L Na — Migros)<br>• <strong>Orta (Maks 1 şişe / 200 ml):</strong> Beypazarı (~138 mg/L), Akmina (164 mg/L), Uludağ (185 mg/L)<br>• <strong>Uzak Dur:</strong> Kızılay Afyon (~775 mg/L), Sırma (~425 mg/L)<br>• Bal sınırı: en fazla <strong>1 tatlı kaşığı</strong>.</p>
+          </div>
+          <div class="p-3 rounded-xl border border-[var(--border)] space-y-1">
+            <div class="font-bold">☕ Tek Şuruplu Espresso</div>
+            <p class="text-[var(--muted-foreground)]">Günde maks <strong>1 tek shot</strong>, <strong>kahvaltı sonrası tok karnına</strong>, 15:30 öncesi. (Şekersiz şurupla ~5 kcal, normal şurupla ~50 kcal). İçtikten 45 dk sonra tansiyonunu kontrol et.</p>
+          </div>
+          <div class="p-3 rounded-xl border border-[var(--border)] space-y-1">
+            <div class="font-bold">🥛 Ev Yapımı Tuzsuz Ayran</div>
+            <p class="text-[var(--muted-foreground)]">100 g süzme yoğurt + 150 ml soğuk su çırp (~75 kcal, sıfır tuz). Hazır şişe ayran içersen günde maks 1 adet.</p>
+          </div>
+          <div class="p-3 rounded-xl border border-[var(--border)] space-y-1">
+            <div class="font-bold">🍵 Çayların (Güvenli Liste)</div>
+            <p class="text-[var(--muted-foreground)]">• <strong>Nane / Papatya / Rezene / Sade Ihlamur:</strong> 0 kcal, kafeinsiz, tansiyon dostu (reflü varsa naneye dikkat).<br>• <strong>Teekanne Limon / Şeftali / Kiraz (Meyve Çayları):</strong> Stevialı, kafeinsiz (~2 kcal). <em>Teekanne Zencefil-Limon gibi meyankökü içerenleri ve Form çaylarını içme!</em><br>• <strong>Mim &amp; More Mavi Kelebek Çayı:</strong> Kafeinsiz, &lt;5 kcal, tansiyon dostu (limonla mora döner).<br>• <strong>Yeşil Çay:</strong> 1–2 kupa, 17:00 öncesi.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEKME 3: TARİFLER -->
+    <section id="tab-tarif" class="tab-panel hidden space-y-3" role="tabpanel">
+      <div id="recipe-filters" class="no-scrollbar flex gap-1.5 overflow-x-auto pb-1 text-xs font-semibold"></div>
+      <div id="recipes-list" class="space-y-2.5"></div>
+    </section>
+
+    <!-- SEKME 4: ALIŞVERİŞ -->
+    <section id="tab-market" class="tab-panel hidden space-y-3" role="tabpanel">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="font-bold text-base">Market Sepet Listem</h2>
+          <button type="button" id="reset-shop" class="text-xs text-[var(--link)] underline">Tikleri Temizle</button>
+        </div>
+        <div id="shop-filters" class="no-scrollbar flex gap-1.5 overflow-x-auto pb-1 text-xs font-semibold"></div>
+        <div id="shop-list" class="space-y-2"></div>
+      </div>
+    </section>
+
+    <!-- SEKME 5: TANSİYON & YÜRÜYÜŞ -->
+    <section id="tab-tansiyon" class="tab-panel hidden space-y-3" role="tabpanel">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3 text-xs">
+        <h2 class="font-bold text-base">Tansiyon &amp; Yürüyüş Güvenliği</h2>
+        <div class="p-3 rounded-xl border border-[var(--border)] space-y-1">
+          <div class="font-bold text-sm">🩺 Yürüyüş Öncesi Kural</div>
+          <p class="text-[var(--muted-foreground)]">Evde ölçüm yap: istirahat tansiyonun <strong>160/100 mmHg üstündeyse</strong> veya baş/ense ağrısı, baş dönmesi varsa o gün yürüyüşe çıkma. Şu an ilaç kullanmadığın için 2 hafta sabah-akşam tansiyonunu not alıp dahiliye/kardiyoloji doktoruna göster.</p>
+        </div>
+        <div class="p-3 rounded-xl border border-[var(--border)] space-y-1">
+          <div class="font-bold text-sm">🚶 Eklem Dostu Adım Planı (Koşu Yok)</div>
+          <p class="text-[var(--muted-foreground)]">• <strong>1–2. Hafta:</strong> Günde 5.500–7.000 adım (20–30 dk düz zemin; 1 durak erken in + öğle 10 dk).<br>• <strong>3–4. Hafta:</strong> Günde 7.500–9.000 adım (haftada 3–4 gün 35–40 dk tempolu yürüyüş ~350 kcal yakar).<br>• <strong>5+ Hafta:</strong> 9.000–10.000+ adım + haftada 2 gün 15 dk sandalye squat / duvar şınavı.</p>
+        </div>
+        <div class="p-3 rounded-xl border border-[var(--border)] space-y-1">
+          <div class="font-bold text-sm">🧂 Günlük Tuz (&lt;5 g) Kuralları</div>
+          <p class="text-[var(--muted-foreground)]">• Yemekleri tuzsuz pişir; kimyon, kekik, sarımsak tozu, nane, limon kullan.<br>• Konserve nohut/fasulye kullanırsan <strong>30–60 sn soğuk suda yıka</strong> (en iyisi evde tuzsuz haşlamak).<br>• Buzluktan çıkaracağın yemeği bir gece önce buzdolabına indir; yeşillikleri taze küçük kapta götür.</p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</body>
+</html>

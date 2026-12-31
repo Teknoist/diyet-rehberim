@@ -1,0 +1,13 @@
+{
+  "name": "diyet-rehberim",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cep Diyet Rehberim — çevrimdışı çalışan kişisel diyet, tarif ve alışveriş rehberi",
+  "scripts": {
+    "build:css": "tailwindcss -c tailwind.config.js -i ./src/input.css -o ./styles.css",
+    "watch:css": "tailwindcss -c tailwind.config.js -i ./src/input.css -o ./styles.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}
