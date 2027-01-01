@@ -9,7 +9,7 @@ Telefon için tasarlanmış, tamamen statik ve çevrimdışı çalışan kişise
 - **Bugün:** İki farklı akşam senaryosuna göre saat saat günlük plan ve tiklenebilir adımlar.
 - **Su & İçecek:** Su sayacı (3.5 L taban / 3.8–4.0 L ideal) ve tansiyon dostu içecek kuralları.
 - **Tarifler:** Kahvaltı, meal-prep ana yemekler ve 5 dakikalık ara öğün tarifleri; kategori filtreleri.
-- **Alışveriş:** Migros, Şok, Amazon ve manav listeleri; market filtreleri ve tik takibi.
+- **Alışveriş:** Migros, Şok, BİM, A101, Tarım Kredi, Amazon ve manav listeleri; market filtreleri ve tik takibi.
 - **Tansiyon:** Yürüyüş öncesi güvenlik kuralı, adım planı ve tuz sınırı kuralları.
 
 Tikler, su sayacı, seçili sekme ve filtreler tarayıcıda `localStorage` (`cep_diyet_v1`) ile saklanır; sunucuya hiçbir veri gönderilmez.
@@ -37,6 +37,7 @@ Tikler, su sayacı, seçili sekme ve filtreler tarayıcıda `localStorage` (`cep
 {
   id: 'tarif-h-yeni-yemek',      // kalıcı, tekil, ASCII ve tireli
   cat: 'ana',                     // recipeCategories içindeki bir id
+  packable: true,                 // isteğe bağlı: 🍱 Paketlenebilir rozeti + filtre
   title: 'Tarif H: Yeni Yemek',
   meta: '4 Kap • Kap başı ~580 kcal | 45 g P • Dolap: 4 gün',
   ing: 'Malzemeler...',
@@ -46,6 +47,7 @@ Tikler, su sayacı, seçili sekme ve filtreler tarayıcıda `localStorage` (`cep
 
 - `cat` değerleri: `kahvalti`, `ana`, `acil` (filtreler `recipeCategories` içinde tanımlıdır).
 - Yeni bir kategori gerekirse `recipeCategories` dizisine `{ id, label }` ekleyin; filtre butonu otomatik oluşur. Tariflerde `cat` olarak bu yeni id'yi kullanın.
+- `packable: true` olan tarifler "🍱 Paketlenebilir" filtresinde görünür ve kartta rozet alır. Kahvaltı ve öğle paketleri için kullanın; akşam yemeklerinde genellikle gerekmez.
 - `meta` metninde porsiyon, kalori, protein ve saklama bilgisini tutarlı biçimde yazın.
 
 ### Günlük plan adımları

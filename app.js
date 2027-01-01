@@ -10,7 +10,8 @@
 
   const STORAGE_KEY = 'cep_diyet_v1';
   const TABS = ['bugun', 'su', 'tarif', 'market', 'tansiyon'];
-  const RECIPE_FILTERS = recipeCategories.map(c => c.id);
+  const PACKABLE_FILTER = 'paketlenebilir';
+  const RECIPE_FILTERS = recipeCategories.map(c => c.id).concat(PACKABLE_FILTER);
   const SHOP_FILTERS = shopFilters.map(s => s.id);
   const SHOP_IDS = new Set(SHOP_ITEMS.map(i => i.id));
 
@@ -215,7 +216,7 @@
   function renderFilterButtons() {
     $('#recipe-filters').innerHTML = recipeCategories.map(c =>
       `<button type="button" data-rf="${esc(c.id)}" class="rf-btn shrink-0 px-3 py-1.5 rounded-xl border whitespace-nowrap">${esc(c.label)}</button>`
-    ).join('');
+    ).join('') + `<button type="button" data-rf="${PACKABLE_FILTER}" class="rf-btn shrink-0 px-3 py-1.5 rounded-xl border whitespace-nowrap">🍱 Paketlenebilir</button>`;
 
     $('#shop-filters').innerHTML = shopFilters.map(s =>
       `<button type="button" data-sf="${esc(s.id)}" class="sf-btn shrink-0 px-3 py-1.5 rounded-xl border whitespace-nowrap">${esc(s.label)}</button>`
@@ -240,11 +241,18 @@
       btn.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
 
-    const items = RECIPES.filter(r => currentRecipeFilter === 'all' || r.cat === currentRecipeFilter);
+    const items = RECIPES.filter(r => {
+      if (currentRecipeFilter === 'all') return true;
+      if (currentRecipeFilter === PACKABLE_FILTER) return r.packable === true;
+      return r.cat === currentRecipeFilter;
+    });
     $('#recipes-list').innerHTML = items.length
       ? items.map(r => `
         <article class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-2">
-          <h3 class="font-bold text-sm">${esc(r.title)}</h3>
+          <div class="flex items-start justify-between gap-2">
+            <h3 class="font-bold text-sm">${esc(r.title)}</h3>
+            ${r.packable ? '<span class="shrink-0 text-xs font-semibold px-2.5 py-1 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] whitespace-nowrap">🍱 Paketlenebilir</span>' : ''}
+          </div>
           <p class="text-xs font-semibold text-[var(--link)]">${esc(r.meta)}</p>
           <p class="text-xs text-[var(--muted-foreground)]"><strong class="text-[var(--foreground)]">Malzeme:</strong> ${esc(r.ing)}</p>
           <p class="text-xs text-[var(--muted-foreground)]"><strong class="text-[var(--foreground)]">Yapılış:</strong> ${esc(r.steps)}</p>
