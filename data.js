@@ -40,6 +40,9 @@ const DIET_DATA = {
     { id: 'all', label: 'Tümü' },
     { id: 'migros', label: 'Migros' },
     { id: 'sok', label: 'Şok' },
+    { id: 'bim', label: 'BİM' },
+    { id: 'a101', label: 'A101' },
+    { id: 'tarimkredi', label: 'Tarım Kredi' },
     { id: 'amazon', label: 'Amazon' },
     { id: 'manav', label: 'Manav' }
   ],
@@ -145,6 +148,46 @@ const DIET_DATA = {
       steps: 'Hepsini kasede karıştır; hafif ve tok tutan geç akşam öğünüdür.'
     },
     {
+      id: 'brokoli-tavuk-patates-tepsi',
+      cat: 'ana',
+      title: 'Brokolili Tavuk & Patates Tepsisi',
+      meta: 'Fırında • Birkaç öğünlük hazırlanabilir',
+      ing: '1 orta brokoli, 500 g tavuk, 2 patates, 1 soğan, 2 yk zeytinyağı, yoğurt, limon, kekik, karabiber.',
+      steps: 'Patates ve soğanı küp doğrayıp az yağ ve baharatla 200°C fırında 15 dk başlat. Tavuk parçalarını ekleyip 10 dk daha pişir. Brokoli çiçeklerini ekleyip sebzeler yumuşayana ve tavuk tamamen pişene kadar yaklaşık 15 dk daha fırınla. Yoğurt ve limonla servis et.'
+    },
+    {
+      id: 'bruksel-lahanasi-nohut-tepsi',
+      cat: 'ana',
+      title: 'Brüksel Lahanalı Nohut Tepsisi',
+      meta: 'Ekonomik • Etsiz ana yemek veya garnitür',
+      ing: '400 g Brüksel lahanası (taze veya donuk), 1 kutu haşlanmış nohut, 1 patates, 1 küçük soğan, 1–2 yk zeytinyağı, kimyon, karabiber, limon.',
+      steps: 'Taze lahanaları yıkayıp ikiye böl; donuk kullanıyorsan çözdürmeden de pişirebilirsin. Patates ve soğanla birlikte yağ ve baharatla harmanla. 200°C fırında 20 dk pişir, nohudu ekleyip 15–20 dk daha fırınla. Limon sıkarak servis et.'
+    },
+    {
+      id: 'brokoli-yogurtlu-corba',
+      cat: 'ana',
+      title: 'Brokoli & Yoğurtlu Sebze Çorbası',
+      meta: 'Tencere yemeği • Yanına ekmekle servis edilebilir',
+      ing: '1 küçük brokoli, 1 patates, 1 havuç, 1 küçük soğan, 3–4 yk yoğurt, 1 yk un (isteğe bağlı), su, nane, karabiber.',
+      steps: 'Soğanı az yağla yumuşat. Küp patates ve havucu ekleyip üzerini geçecek kadar su koy; 10 dk pişir. Brokoliyi ekleyip tüm sebzeler yumuşayana kadar pişir. Yoğurdu bir kasede sıcak çorba suyuyla ılıştırıp tencereye yavaşça ekle; kaynatmadan ısıt ve nane serp.'
+    },
+    {
+      id: 'muzlu-tarcinli-yogurt',
+      cat: 'acil',
+      title: 'Muzlu Tarçınlı Yoğurt Kasesi',
+      meta: '5 dakika • Pişirme gerektirmez',
+      ing: '1 muz, 1 kase sade yoğurt, tarçın, isteğe göre 1 yk ceviz veya fındık.',
+      steps: 'Muzu dilimle, yoğurdun üzerine ekle. Tarçın serp; istersen ceviz veya fındıkla tamamla. Muz çok olgunsa çatalla ezip yoğurda karıştırabilirsin.'
+    },
+    {
+      id: 'muzlu-yumurta-pankek',
+      cat: 'kahvalti',
+      title: 'İki Malzemeli Muzlu Yumurta Pankek',
+      meta: '10–12 dakika • Tavada hazırlanır',
+      ing: '1 olgun muz, 2 yumurta, isteğe göre tarçın; tavayı yağlamak için az miktarda yağ.',
+      steps: 'Muzu çatalla ezip yumurtalarla çırp. Hafif yağlanmış yapışmaz tavaya küçük parçalar halinde dök. Kısık-orta ateşte iki tarafını da pişir; içinin de tamamen piştiğinden emin ol. Tarçınla servis et.'
+    },
+    {
       id: 'ara-ogun-secenekleri',
       cat: 'acil',
       title: 'Ara Öğün Seçenekleri (Günde 1–2)',
@@ -175,6 +218,10 @@ const DIET_DATA = {
     { id: 'a4', store: 'amazon', name: 'Züber %100 Fıstık Ezmesi (315 g)', info: 'Amazon • 221,50 TL' },
     { id: 'a5', store: 'amazon', name: 'Dardanel Light Ton (2×140 g) / SuperFresh 12-24’lü', info: 'Amazon • 549,00 TL / 640–995 TL' },
     { id: 'a6', store: 'amazon', name: '1 kg Çiğ Badem (799 TL) & 1 kg Ceviz İçi (734,90 TL)', info: 'Amazon • Ekonomik stok' },
+    { id: 'bim1', store: 'bim', name: 'Yerli Muz (1 kg)', info: 'BİM • 87,00 TL/kg • 01.01.2027 fiyat karşılaştırması; mağazaya göre değişebilir' },
+    { id: 'a1011', store: 'a101', name: 'Brokoli (kg)', info: 'A101 Kapıda • 149,50 TL/kg • çevrimiçi listelenen fiyat' },
+    { id: 'a1012', store: 'a101', name: 'Muti Dondurulmuş Brokoli (450 g)', info: 'A101 Kapıda • 84,50 TL • çevrimiçi listelenen fiyat' },
+    { id: 'm8', store: 'migros', name: 'Brüksel Lahanası (400 g)', info: 'Migros Toptan • 119,90 TL • teslimat mağazasına göre değişebilir' },
     { id: 'v1', store: 'manav', name: 'Salatalık, Domates, Kapya & Yeşil Biber', info: 'Manav / Pazar • Haftalık' },
     { id: 'v2', store: 'manav', name: 'Kabak, Havuç, Brokoli, 2–3 Patates, Soğan', info: 'Manav / Pazar • Fırın ve yemekler için' },
     { id: 'v3', store: 'manav', name: 'Roka, Marul, Maydanoz, Dereotu, Limon, Elma', info: 'Manav / Pazar • Taze salata & ara öğün' }
